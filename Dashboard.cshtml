@@ -1,0 +1,1606 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOLA – Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+            *, *::before, *::after {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                --bg: #F4F1EA;
+                --bg2: #EDE9E0;
+                --surface: #FFFCF5;
+                --surface2: #F5F1E8;
+                --surface3: #EDE8DC;
+                --text: #1C1A14;
+                --text2: #5C5649;
+                --text3: #9C9488;
+                --green: #2D6A4F;
+                --green-m: #52B788;
+                --green-l: #D8F3DC;
+                --green-xl: #F0FAF3;
+                --orange: #C2410C;
+                --orange-l: #FEF3C7;
+                --orange-m: #F97316;
+                --blue: #1E3A8A;
+                --blue-l: #DBEAFE;
+                --blue-m: #3B82F6;
+                --purple: #6D28D9;
+                --purple-l: #EDE9FE;
+                --gold: #D97706;
+                --gold-l: #FEF3C7;
+                --red: #DC2626;
+                --red-l: #FEE2E2;
+                --border: rgba(28,26,20,0.1);
+                --border2: rgba(28,26,20,0.18);
+                --shadow: 0 2px 12px rgba(28,26,20,0.07);
+                --shadow-md: 0 6px 24px rgba(28,26,20,0.1);
+                --shadow-lg: 0 16px 48px rgba(28,26,20,0.13);
+                --r: 16px;
+                --r-sm: 10px;
+            }
+
+            body {
+                font-family: 'Outfit', sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                min-height: 100vh;
+            }
+
+            /* ── NAV ── */
+            nav {
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                height: 60px;
+                padding: 0 2rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-logo {
+                font-family: 'Fraunces', serif;
+                font-size: 1.5rem;
+                font-weight: 900;
+                color: var(--green);
+                letter-spacing: -0.03em;
+            }
+
+                .nav-logo span {
+                    color: var(--orange);
+                }
+
+            .nav-links {
+                display: flex;
+                gap: 4px;
+            }
+
+            .nav-link {
+                padding: 7px 14px;
+                border-radius: 8px;
+                font-size: 0.85rem;
+                font-weight: 500;
+                color: var(--text2);
+                text-decoration: none;
+                transition: all 0.15s;
+                cursor: pointer;
+                border: none;
+                background: transparent;
+                font-family: 'Outfit', sans-serif;
+            }
+
+                .nav-link:hover {
+                    background: var(--surface2);
+                    color: var(--text);
+                }
+
+                .nav-link.active {
+                    background: var(--green-l);
+                    color: var(--green);
+                    font-weight: 600;
+                }
+
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .xp-pill {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                background: var(--green-l);
+                border: 1px solid rgba(45,106,79,0.2);
+                border-radius: 50px;
+                padding: 5px 14px;
+                font-size: 0.83rem;
+                font-weight: 600;
+                color: var(--green);
+            }
+
+            .nav-avatar {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, var(--green), var(--green-m));
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.8rem;
+                font-weight: 700;
+                color: white;
+                cursor: pointer;
+                border: 2px solid var(--green-l);
+            }
+
+            /* ── LAYOUT ── */
+            .layout {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 2rem 1.5rem;
+                display: grid;
+                grid-template-columns: 1fr 340px;
+                gap: 1.5rem;
+                align-items: start;
+            }
+
+            .main-col {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .side-col {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+                position: sticky;
+                top: 76px;
+            }
+
+            /* ── CARDS ── */
+            .card {
+                background: var(--surface);
+                border-radius: var(--r);
+                border: 1px solid var(--border);
+                box-shadow: var(--shadow);
+                overflow: hidden;
+            }
+
+            .card-header {
+                padding: 1.25rem 1.5rem 1rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .card-title {
+                font-family: 'Fraunces', serif;
+                font-size: 1.05rem;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .card-body {
+                padding: 0 1.5rem 1.5rem;
+            }
+
+            /* ── WELCOME BANNER ── */
+            .welcome-banner {
+                background: linear-gradient(135deg, var(--green) 0%, #1B4332 100%);
+                border-radius: var(--r);
+                padding: 2rem;
+                color: white;
+                position: relative;
+                overflow: hidden;
+                box-shadow: var(--shadow-md);
+            }
+
+            .wb-bg {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                overflow: hidden;
+            }
+
+            .wb-circle {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.06);
+            }
+
+                .wb-circle.a {
+                    width: 200px;
+                    height: 200px;
+                    top: -60px;
+                    right: -40px;
+                }
+
+                .wb-circle.b {
+                    width: 120px;
+                    height: 120px;
+                    bottom: -30px;
+                    right: 120px;
+                }
+
+                .wb-circle.c {
+                    width: 80px;
+                    height: 80px;
+                    top: 10px;
+                    right: 180px;
+                }
+
+            .wb-content {
+                position: relative;
+                z-index: 1;
+            }
+
+            .wb-greeting {
+                font-size: 0.85rem;
+                opacity: 0.75;
+                margin-bottom: 4px;
+                font-weight: 400;
+            }
+
+            .wb-name {
+                font-family: 'Fraunces', serif;
+                font-size: 1.8rem;
+                font-weight: 900;
+                margin-bottom: 0.5rem;
+                letter-spacing: -0.03em;
+            }
+
+            .wb-streak {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: rgba(255,255,255,0.15);
+                border: 1px solid rgba(255,255,255,0.2);
+                border-radius: 50px;
+                padding: 4px 12px;
+                font-size: 0.82rem;
+                font-weight: 600;
+                margin-bottom: 1.5rem;
+            }
+
+            /* XP bar in banner */
+            .wb-xp {
+            }
+
+            .wb-xp-label {
+                display: flex;
+                justify-content: space-between;
+                font-size: 0.78rem;
+                opacity: 0.8;
+                margin-bottom: 6px;
+            }
+
+            .wb-xp-track {
+                height: 10px;
+                background: rgba(255,255,255,0.15);
+                border-radius: 10px;
+                overflow: hidden;
+                margin-bottom: 6px;
+            }
+
+            .wb-xp-fill {
+                height: 100%;
+                background: linear-gradient(90deg, #95D5B2, #D8F3DC);
+                border-radius: 10px;
+                width: 0%;
+                transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+                position: relative;
+                overflow: hidden;
+            }
+
+                .wb-xp-fill::after {
+                    content: '';
+                    position: absolute;
+                    inset: 0;
+                    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+                    animation: shimmer 2s infinite;
+                }
+
+            @@keyframes shimmer {
+                0% {
+                    transform: translateX(-100%);
+                }
+
+                100% {
+                    transform: translateX(100%);
+                }
+            }
+
+            .wb-xp-sublabel {
+                font-size: 0.72rem;
+                opacity: 0.6;
+            }
+
+            .wb-stats-row {
+                display: flex;
+                gap: 1rem;
+                margin-top: 1.5rem;
+                flex-wrap: wrap;
+            }
+
+            .wb-stat {
+                background: rgba(255,255,255,0.12);
+                border: 1px solid rgba(255,255,255,0.15);
+                border-radius: 10px;
+                padding: 8px 16px;
+                text-align: center;
+                flex: 1;
+                min-width: 70px;
+            }
+
+            .wb-stat-val {
+                font-family: 'Fraunces', serif;
+                font-size: 1.4rem;
+                font-weight: 700;
+                line-height: 1;
+            }
+
+            .wb-stat-label {
+                font-size: 0.68rem;
+                opacity: 0.65;
+                margin-top: 3px;
+            }
+
+            /* ── ECO HABITAT ── */
+            .habitat-scene {
+                height: 280px;
+                background: linear-gradient(180deg, #0D1B2A 0%, #1A3A1A 55%, #143214 100%);
+                border-radius: var(--r-sm);
+                position: relative;
+                overflow: hidden;
+                cursor: default;
+                margin-bottom: 1rem;
+            }
+
+            .hab-sky {
+                position: absolute;
+                inset: 0;
+            }
+
+            .hab-moon {
+                position: absolute;
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                background: radial-gradient(circle at 35% 35%, #FFFDE7, #F9A825);
+                top: 18px;
+                right: 60px;
+                box-shadow: 0 0 30px rgba(249,168,37,0.35);
+                animation: moonFloat 7s ease-in-out infinite;
+            }
+
+            @@keyframes moonFloat {
+                0%, 100% {
+                    transform: translateY(0);
+                }
+
+                50% {
+                    transform: translateY(-5px);
+                }
+            }
+
+            .hab-star {
+                position: absolute;
+                background: white;
+                border-radius: 50%;
+                animation: twinkle var(--d,3s) ease-in-out infinite;
+                animation-delay: var(--dl,0s);
+            }
+
+            @@keyframes twinkle {
+                0%, 100% {
+                    opacity: 0.2;
+                }
+
+                50% {
+                    opacity: 1;
+                }
+            }
+
+            .hab-ground-back {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 70px;
+                background: linear-gradient(180deg, #143214, #0D200D);
+                border-radius: 50% 50% 0 0 / 18px 18px 0 0;
+            }
+
+            .hab-ground-front {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 42px;
+                background: linear-gradient(180deg, #1A4A1A, #143214);
+                border-radius: 40% 40% 0 0 / 12px 12px 0 0;
+            }
+
+            .hab-trees {
+                position: absolute;
+                bottom: 28px;
+                left: 0;
+                right: 0;
+            }
+
+            .hab-tree {
+                position: absolute;
+                bottom: 0;
+                transform-origin: bottom center;
+                cursor: pointer;
+                transition: transform 0.2s ease;
+                animation: treeGrow var(--grow-d, 0.5s) ease var(--grow-dl, 0s) both;
+            }
+
+            @@keyframes treeGrow {
+                from {
+                    transform: scaleY(0.1);
+                    opacity: 0;
+                }
+
+                to {
+                    transform: scaleY(1);
+                    opacity: 1;
+                }
+            }
+
+            .hab-tree:hover {
+                transform: scale(1.1) translateY(-3px);
+            }
+
+            .hab-firefly {
+                position: absolute;
+                width: 3px;
+                height: 3px;
+                border-radius: 50%;
+                background: #95D5B2;
+                box-shadow: 0 0 5px #95D5B2;
+                animation: ff var(--ffd,4s) ease-in-out infinite;
+                animation-delay: var(--ffdl,0s);
+            }
+
+            @@keyframes ff {
+                0% {
+                    transform: translate(0,0);
+                    opacity: 0;
+                }
+
+                25% {
+                    opacity: 1;
+                }
+
+                75% {
+                    opacity: 0.8;
+                }
+
+                100% {
+                    transform: translate(var(--ffx,30px),var(--ffy,-20px));
+                    opacity: 0;
+                }
+            }
+
+            .hab-level-badge {
+                position: absolute;
+                top: 12px;
+                left: 14px;
+                background: rgba(10,22,40,0.75);
+                border: 1px solid rgba(82,183,136,0.35);
+                border-radius: 8px;
+                padding: 6px 12px;
+                backdrop-filter: blur(6px);
+            }
+
+            .hlb-label {
+                font-size: 0.65rem;
+                color: rgba(255,255,255,0.5);
+                text-transform: uppercase;
+                letter-spacing: .08em;
+            }
+
+            .hlb-val {
+                font-family: 'Fraunces', serif;
+                font-size: 1rem;
+                font-weight: 700;
+                color: #95D5B2;
+            }
+
+            .hab-next-tree {
+                position: absolute;
+                bottom: 48px;
+                right: 12px;
+                background: rgba(10,22,40,0.75);
+                border: 1px solid rgba(82,183,136,0.35);
+                border-radius: 8px;
+                padding: 6px 10px;
+                backdrop-filter: blur(6px);
+                font-size: 0.72rem;
+                color: rgba(255,255,255,0.7);
+                text-align: right;
+            }
+
+            .hnt-pts {
+                color: #95D5B2;
+                font-weight: 700;
+            }
+
+            /* Habitat XP mini bar */
+            .hab-xp-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 1rem;
+            }
+
+            .hab-xp-track {
+                flex: 1;
+                height: 8px;
+                background: var(--surface2);
+                border-radius: 8px;
+                overflow: hidden;
+                border: 1px solid var(--border);
+            }
+
+            .hab-xp-fill {
+                height: 100%;
+                background: linear-gradient(90deg, var(--green), var(--green-m));
+                border-radius: 8px;
+                width: 0%;
+                transition: width 1.4s ease;
+            }
+
+            .hab-xp-label {
+                font-size: 0.75rem;
+                color: var(--text2);
+                white-space: nowrap;
+            }
+
+                .hab-xp-label strong {
+                    color: var(--green);
+                }
+
+            .hab-actions {
+                display: flex;
+                gap: 8px;
+            }
+
+            .hab-btn {
+                flex: 1;
+                padding: 9px;
+                border-radius: var(--r-sm);
+                border: 1.5px solid;
+                font-family: 'Outfit', sans-serif;
+                font-size: 0.82rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s;
+                text-align: center;
+            }
+
+            .hab-btn-green {
+                background: var(--green);
+                border-color: #1B4332;
+                color: white;
+            }
+
+                .hab-btn-green:hover {
+                    background: #1B4332;
+                }
+
+            .hab-btn-outline {
+                background: transparent;
+                border-color: var(--border2);
+                color: var(--text2);
+            }
+
+                .hab-btn-outline:hover {
+                    background: var(--surface2);
+                }
+
+            /* ── PROGRESS BARS SECTION ── */
+            .subject-row {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 1rem;
+            }
+
+                .subject-row:last-child {
+                    margin-bottom: 0;
+                }
+
+            .subj-icon {
+                width: 36px;
+                height: 36px;
+                border-radius: 9px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1rem;
+                flex-shrink: 0;
+            }
+
+            .subj-info {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .subj-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: baseline;
+                margin-bottom: 5px;
+            }
+
+            .subj-name {
+                font-size: 0.88rem;
+                font-weight: 600;
+            }
+
+            .subj-pct {
+                font-size: 0.78rem;
+                font-weight: 700;
+            }
+
+            .subj-track {
+                height: 7px;
+                background: var(--surface2);
+                border-radius: 7px;
+                overflow: hidden;
+                border: 1px solid var(--border);
+            }
+
+            .subj-fill {
+                height: 100%;
+                border-radius: 7px;
+                width: 0%;
+                transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+            }
+
+            .subj-xp {
+                font-size: 0.7rem;
+                color: var(--text3);
+                margin-top: 3px;
+            }
+
+            /* ── QUESTS ── */
+            .quest-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+                .quest-item:last-child {
+                    border-bottom: none;
+                }
+
+            .quest-icon-wrap {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                flex-shrink: 0;
+            }
+
+            .quest-info {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .quest-name {
+                font-size: 0.88rem;
+                font-weight: 600;
+                margin-bottom: 3px;
+            }
+
+            .quest-desc {
+                font-size: 0.75rem;
+                color: var(--text2);
+                margin-bottom: 6px;
+            }
+
+            .quest-track {
+                height: 5px;
+                background: var(--surface2);
+                border-radius: 5px;
+                overflow: hidden;
+            }
+
+            .quest-fill {
+                height: 100%;
+                border-radius: 5px;
+                transition: width 1s ease;
+            }
+
+            .quest-right {
+                text-align: right;
+                flex-shrink: 0;
+            }
+
+            .quest-reward {
+                font-size: 0.72rem;
+                font-weight: 600;
+                padding: 3px 8px;
+                border-radius: 50px;
+                margin-bottom: 4px;
+                display: inline-block;
+            }
+
+            .quest-progress-label {
+                font-size: 0.7rem;
+                color: var(--text3);
+            }
+
+            .quest-done {
+                font-size: 1.3rem;
+                animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            }
+
+            @@keyframes popIn {
+                from {
+                    transform: scale(0);
+                }
+
+                to {
+                    transform: scale(1);
+                }
+            }
+
+            /* ── BADGES ── */
+            .badges-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.75rem;
+                padding: 0 1.5rem 1.5rem;
+            }
+
+            .badge-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 5px;
+                padding: 10px 6px;
+                border-radius: 12px;
+                border: 1px solid var(--border);
+                background: var(--surface2);
+                cursor: default;
+                transition: all 0.2s;
+                text-align: center;
+            }
+
+                .badge-item:hover {
+                    border-color: var(--green);
+                    background: var(--green-xl);
+                }
+
+                .badge-item.locked {
+                    opacity: 0.35;
+                    filter: grayscale(1);
+                }
+
+            .badge-emoji {
+                font-size: 1.6rem;
+            }
+
+            .badge-name {
+                font-size: 0.68rem;
+                font-weight: 600;
+                color: var(--text2);
+                line-height: 1.3;
+            }
+
+            /* ── LEADERBOARD ── */
+            .lb-item {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 10px 1.5rem;
+                border-bottom: 1px solid var(--border);
+                transition: background 0.15s;
+            }
+
+                .lb-item:last-child {
+                    border-bottom: none;
+                }
+
+                .lb-item:hover {
+                    background: var(--surface2);
+                }
+
+                .lb-item.me {
+                    background: var(--green-xl);
+                    border-left: 3px solid var(--green);
+                }
+
+            .lb-rank {
+                font-family: 'Fraunces', serif;
+                font-size: 1rem;
+                font-weight: 700;
+                width: 24px;
+                text-align: center;
+                flex-shrink: 0;
+            }
+
+                .lb-rank.gold {
+                    color: #D97706;
+                }
+
+                .lb-rank.silver {
+                    color: #6B7280;
+                }
+
+                .lb-rank.bronze {
+                    color: #92400E;
+                }
+
+            .lb-avatar {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.75rem;
+                font-weight: 700;
+                color: white;
+                flex-shrink: 0;
+            }
+
+            .lb-name {
+                flex: 1;
+                font-size: 0.86rem;
+                font-weight: 500;
+            }
+
+                .lb-name small {
+                    display: block;
+                    font-size: 0.7rem;
+                    color: var(--text3);
+                    font-weight: 400;
+                }
+
+            .lb-pts {
+                font-family: 'Fraunces', serif;
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: var(--green);
+            }
+
+            .lb-tree {
+                font-size: 0.75rem;
+                color: var(--text3);
+            }
+
+            /* ── ACTIVITY FEED ── */
+            .activity-item {
+                display: flex;
+                gap: 10px;
+                padding: 10px 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+                .activity-item:last-child {
+                    border-bottom: none;
+                }
+
+            .act-dot {
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.9rem;
+                flex-shrink: 0;
+                margin-top: 2px;
+            }
+
+            .act-body {
+                flex: 1;
+            }
+
+            .act-text {
+                font-size: 0.84rem;
+                line-height: 1.5;
+            }
+
+                .act-text strong {
+                    color: var(--green);
+                }
+
+            .act-time {
+                font-size: 0.71rem;
+                color: var(--text3);
+                margin-top: 2px;
+            }
+
+            /* ── DAILY CHALLENGE ── */
+            .challenge-card {
+                background: linear-gradient(135deg, #1E3A5F, #1A3A1A);
+                border-radius: var(--r);
+                padding: 1.25rem 1.5rem;
+                color: white;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .cc-bg {
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+            }
+
+            .cc-circle {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255,255,255,0.05);
+            }
+
+                .cc-circle.a {
+                    width: 150px;
+                    height: 150px;
+                    top: -50px;
+                    right: -30px;
+                }
+
+                .cc-circle.b {
+                    width: 80px;
+                    height: 80px;
+                    bottom: -20px;
+                    right: 80px;
+                }
+
+            .cc-content {
+                position: relative;
+                z-index: 1;
+            }
+
+            .cc-label {
+                font-size: 0.7rem;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                opacity: 0.6;
+                margin-bottom: 4px;
+            }
+
+            .cc-title {
+                font-family: 'Fraunces', serif;
+                font-size: 1rem;
+                font-weight: 700;
+                margin-bottom: 4px;
+            }
+
+            .cc-desc {
+                font-size: 0.8rem;
+                opacity: 0.75;
+                margin-bottom: 1rem;
+                line-height: 1.5;
+            }
+
+            .cc-reward {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: rgba(255,255,255,0.12);
+                border-radius: 50px;
+                padding: 4px 12px;
+                font-size: 0.78rem;
+                font-weight: 600;
+                margin-bottom: 1rem;
+            }
+
+            .cc-btn {
+                display: block;
+                width: 100%;
+                padding: 9px;
+                border-radius: var(--r-sm);
+                border: none;
+                background: rgba(255,255,255,0.15);
+                color: white;
+                font-family: 'Outfit', sans-serif;
+                font-size: 0.85rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+
+                .cc-btn:hover {
+                    background: rgba(255,255,255,0.25);
+                }
+
+            .cc-timer {
+                text-align: center;
+                font-size: 0.72rem;
+                opacity: 0.5;
+                margin-top: 8px;
+            }
+
+            /* ── LEVEL UP TOAST ── */
+            .toast {
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                background: var(--green);
+                color: white;
+                border-radius: 14px;
+                padding: 1rem 1.5rem;
+                box-shadow: var(--shadow-lg);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 0.9rem;
+                font-weight: 600;
+                z-index: 999;
+                transform: translateY(120px);
+                opacity: 0;
+                transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+                pointer-events: none;
+            }
+
+                .toast.show {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+
+            .toast-icon {
+                font-size: 1.5rem;
+            }
+
+            /* Responsive */
+            @@media (max-width: 900px) {
+                .layout {
+                    grid-template-columns: 1fr;
+                }
+
+                .side-col {
+                    position: static;
+                }
+            }
+
+            @@media (max-width: 600px) {
+                nav {
+                    padding: 0 1rem;
+                }
+
+                .layout {
+                    padding: 1rem;
+                }
+
+                .nav-links {
+                    display: none;
+                }
+
+                .badges-grid {
+                    grid-template-columns: repeat(4, 1fr);
+                }
+            }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">HOLA</div>
+        <div class="nav-links">
+            <button class="nav-link active">🏠 Dashboard</button>
+            <button class="nav-link">🎯 Quiz</button>
+            <button class="nav-link">💬 Forum</button>
+            <button class="nav-link">🌳 My Forest</button>
+        </div>
+        <div class="nav-right">
+            <div class="xp-pill">⚡ <span id="navXP">6,767</span> XP</div>
+            <div class="nav-avatar">?</div>
+        </div>
+    </nav>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <div class="toast-icon" id="toastIcon">🎉</div>
+        <div id="toastMsg">Level Up! You reached Level 67</div>
+    </div>
+
+    <div class="layout">
+
+        <!-- ═══ MAIN COL ═══ -->
+        <div class="main-col">
+
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="wb-bg">
+                    <div class="wb-circle a"></div>
+                    <div class="wb-circle b"></div>
+                    <div class="wb-circle c"></div>
+                </div>
+                <div class="wb-content">
+                    <div class="wb-greeting">Welcome back 👋</div>
+                    <div class="wb-name">Juan dela Cruz</div>
+                    <div class="wb-streak">🔥 14-day streak — keep it going!</div>
+                    <div class="wb-xp">
+                        <div class="wb-xp-label">
+                            <span>Level 66 → Level 67</span>
+                            <span><strong>6,767</strong> / 10,000 XP</span>
+                        </div>
+                        <div class="wb-xp-track">
+                            <div class="wb-xp-fill" id="wbXpFill"></div>
+                        </div>
+                        <div class="wb-xp-sublabel">3,233 XP to next level</div>
+                    </div>
+                    <div class="wb-stats-row">
+                        <div class="wb-stat">
+                            <div class="wb-stat-val">67</div>
+                            <div class="wb-stat-label">Trees</div>
+                        </div>
+                        <div class="wb-stat">
+                            <div class="wb-stat-val">167</div>
+                            <div class="wb-stat-label">Quizzes</div>
+                        </div>
+                        <div class="wb-stat">
+                            <div class="wb-stat-val">67%</div>
+                            <div class="wb-stat-label">Avg Score</div>
+                        </div>
+                        <div class="wb-stat">
+                            <div class="wb-stat-val">#1</div>
+                            <div class="wb-stat-label">Rank</div>
+                        </div>
+                        <div class="wb-stat">
+                            <div class="wb-stat-val">6.7kg</div>
+                            <div class="wb-stat-label">CO₂ Saved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject Progress -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📊 Subject Progress</div>
+                    <div style="font-size:0.78rem; color:var(--text3);">This semester</div>
+                </div>
+                <div class="card-body" id="subjectBars"></div>
+            </div>
+
+            <!-- Active Quests -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">⚔️ Active Quests</div>
+                    <div style="font-size:0.78rem; color:var(--text3);" id="questsLeft"></div>
+                </div>
+                <div style="padding: 0 1.5rem 1.5rem;" id="questsList"></div>
+            </div>
+
+            <!-- Badges -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🏅 Badges & Achievements</div>
+                    <div style="font-size:0.78rem; color:var(--text3);" id="badgeCount"></div>
+                </div>
+                <div class="badges-grid" id="badgesGrid"></div>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📋 Recent Activity</div>
+                </div>
+                <div style="padding: 0 1.5rem 1.5rem;" id="activityFeed"></div>
+            </div>
+
+        </div>
+
+        <!-- ═══ SIDE COL ═══ -->
+        <div class="side-col">
+
+            <!-- Eco Habitat -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🌿 Eco Habitat</div>
+                    <div style="font-size:0.78rem; color:var(--text3);">Lv.7 Forest</div>
+                </div>
+                <div style="padding: 0 1.25rem;">
+                    <div class="habitat-scene" id="habitatScene">
+                        <!-- Level badge -->
+                        <div class="hab-level-badge">
+                            <div class="hlb-label">Habitat</div>
+                            <div class="hlb-val">🌲 Lv.7</div>
+                        </div>
+                        <!-- Next tree -->
+                        <div class="hab-next-tree">
+                            <div>Next tree</div>
+                            <div class="hnt-pts">320 pts away</div>
+                        </div>
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <div class="hab-xp-row">
+                        <div class="hab-xp-track">
+                            <div class="hab-xp-fill" id="habXpFill"></div>
+                        </div>
+                        <div class="hab-xp-label"><strong>680</strong> / 1,000 eco pts</div>
+                    </div>
+
+                    <div class="hab-actions">
+                        <button class="hab-btn hab-btn-green" onclick="viewForest()">🌳 View Full Forest</button>
+                        <button class="hab-btn hab-btn-outline" onclick="showToast('🌱','New eco quest unlocked!')">+ Eco Quest</button>
+                    </div>
+                </div>
+                <div style="height:1.25rem;"></div>
+            </div>
+
+            <!-- Daily Challenge -->
+            <div class="challenge-card">
+                <div class="cc-bg">
+                    <div class="cc-circle a"></div>
+                    <div class="cc-circle b"></div>
+                </div>
+                <div class="cc-content">
+                    <div class="cc-label">⚡ Daily Challenge</div>
+                    <div class="cc-title">Climate Science Blitz</div>
+                    <div class="cc-desc">Answer 10 questions on climate change in under 5 minutes. Beat your personal best!</div>
+                    <div class="cc-reward">🌱 +150 XP &nbsp;·&nbsp; 🌲 +1 Tree</div>
+                    <button class="cc-btn" onclick="showToast('🎯','Quiz started! Good luck!')">Start Challenge →</button>
+                    <div class="cc-timer" id="challengeTimer">Resets in 08:42:17</div>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🏆 Leaderboard</div>
+                    <div style="font-size:0.78rem; color:var(--text3);">Top learners</div>
+                </div>
+                <div id="leaderboard"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+            // ══════════════════════════
+            // MOCK DATA
+            // ══════════════════════════
+
+            const subjects = [
+                { name: 'Climate Science', icon: '🌡️', color: '#EF4444', colorL: '#FEE2E2', pct: 88, xp: 440 },
+                { name: 'Ecology', icon: '🌿', color: '#2D6A4F', colorL: '#D8F3DC', pct: 74, xp: 370 },
+                { name: 'Green Technology', icon: '💻', color: '#3B82F6', colorL: '#DBEAFE', pct: 91, xp: 455 },
+                { name: 'Biodiversity', icon: '🦋', color: '#7C3AED', colorL: '#EDE9FE', pct: 62, xp: 310 },
+                { name: 'Sustainability', icon: '♻️', color: '#D97706', colorL: '#FEF3C7', pct: 55, xp: 275 },
+            ];
+
+            const quests = [
+                { name: 'Quiz Veteran', desc: 'Complete 5 quizzes this week', progress: 3, total: 5, reward: '+200 XP', rewardBg: '#DBEAFE', rewardTxt: '#1E40AF', done: false, icon: '🎯', iconBg: '#DBEAFE' },
+                { name: 'Forum Scholar', desc: 'Post 3 helpful replies in the forum', progress: 2, total: 3, reward: '+100 XP', rewardBg: '#EDE9FE', rewardTxt: '#5B21B6', done: false, icon: '💬', iconBg: '#EDE9FE' },
+                { name: 'Eco Warrior', desc: 'Earn 500 eco-points in one week', progress: 500, total: 500, reward: '+1 Tree', rewardBg: '#D8F3DC', rewardTxt: '#1B4332', done: true, icon: '🌿', iconBg: '#D8F3DC' },
+                { name: 'Streak Champion', desc: 'Maintain a 14-day learning streak', progress: 14, total: 14, reward: '+300 XP', rewardBg: '#FEF3C7', rewardTxt: '#92400E', done: true, icon: '🔥', iconBg: '#FEF3C7' },
+            ];
+
+            const badges = [
+                { emoji: '🌱', name: 'Seedling', unlocked: true },
+                { emoji: '🌿', name: 'Sprout', unlocked: true },
+                { emoji: '🌳', name: 'Sapling', unlocked: true },
+                { emoji: '🏆', name: 'Grove Keeper', unlocked: true },
+                { emoji: '🔥', name: 'Streak Master', unlocked: true },
+                { emoji: '📚', name: 'Scholar', unlocked: true },
+                { emoji: '🎯', name: 'Quiz Ace', unlocked: true },
+                { emoji: '💬', name: 'Community', unlocked: true },
+                { emoji: '⚡', name: 'Speed Runner', unlocked: false },
+                { emoji: '🌍', name: 'Eco Legend', unlocked: false },
+                { emoji: '🦋', name: 'Naturalist', unlocked: false },
+                { emoji: '🔬', name: 'Researcher', unlocked: false },
+            ];
+
+            const leaderboardData = [
+                { name: 'Maria Santos', initials: 'MS', bg: '#EF4444', pts: 4120, trees: 52, rank: 1 },
+                { name: 'Diego Reyes', initials: 'DR', bg: '#7C3AED', pts: 3890, trees: 48, rank: 2 },
+                { name: 'Reina Cruz', initials: 'RC', bg: '#2D6A4F', pts: 3540, trees: 44, rank: 3 },
+                { name: 'You (JD)', initials: 'JD', bg: '#2D6A4F', pts: 2340, trees: 34, rank: 4, me: true },
+                { name: 'Ana Flores', initials: 'AF', bg: '#D97706', pts: 2100, trees: 29, rank: 5 },
+            ];
+
+            const activities = [
+                { icon: '🎯', bg: '#DBEAFE', text: 'Completed <strong>Green Tech Quiz</strong> — scored 95%', time: '2 hours ago' },
+                { icon: '🌱', bg: '#D8F3DC', text: 'Grew a new tree: <strong>Kamagong</strong> in your forest', time: '3 hours ago' },
+                { icon: '💬', bg: '#EDE9FE', text: 'Your forum post reached <strong>50 upvotes</strong>', time: '5 hours ago' },
+                { icon: '🔥', bg: '#FEF3C7', text: 'Reached a <strong>14-day streak</strong> — badge earned!', time: '1 day ago' },
+                { icon: '🏆', bg: '#FEF3C7', text: 'Climbed to <strong>#4 on the leaderboard</strong>', time: '2 days ago' },
+            ];
+
+            // Tree types for habitat
+            const habTrees = [
+                { type: 'quiz', color1: '#2D6A4F', color2: '#52B788', x: 60, size: 55 },
+                { type: 'forum', color1: '#1E3A8A', color2: '#60A5FA', x: 150, size: 48 },
+                { type: 'streak', color1: '#C2410C', color2: '#F97316', x: 240, size: 62 },
+                { type: 'eco', color1: '#065F46', color2: '#34D399', x: 310, size: 44 },
+                { type: 'quiz', color1: '#2D6A4F', color2: '#52B788', x: 100, size: 38 },
+            ];
+
+            // ══════════════════════════
+            // RENDER SUBJECT BARS
+            // ══════════════════════════
+
+            function renderSubjects() {
+                const el = document.getElementById('subjectBars');
+                el.innerHTML = subjects.map(s => `
+                    <div class="subject-row">
+                        <div class="subj-icon" style="background:${s.colorL}">${s.icon}</div>
+                        <div class="subj-info">
+                            <div class="subj-top">
+                                <span class="subj-name">${s.name}</span>
+                                <span class="subj-pct" style="color:${s.color}">${s.pct}%</span>
+                            </div>
+                            <div class="subj-track">
+                                <div class="subj-fill" style="background:linear-gradient(90deg,${s.color},${s.color}99)" data-w="${s.pct}"></div>
+                            </div>
+                            <div class="subj-xp">${s.xp} XP earned</div>
+                        </div>
+                    </div>
+                `).join('');
+
+                setTimeout(() => {
+                    document.querySelectorAll('.subj-fill').forEach(b => {
+                        b.style.width = b.dataset.w + '%';
+                    });
+                }, 200);
+            }
+
+            // ══════════════════════════
+            // RENDER QUESTS
+            // ══════════════════════════
+
+            function renderQuests() {
+                const active = quests.filter(q => !q.done).length;
+                document.getElementById('questsLeft').textContent = `${active} active`;
+
+                document.getElementById('questsList').innerHTML = quests.map(q => {
+                    const pct = Math.min(100, Math.round(q.progress / q.total * 100));
+                    return `
+                    <div class="quest-item">
+                        <div class="quest-icon-wrap" style="background:${q.iconBg}">${q.icon}</div>
+                        <div class="quest-info">
+                            <div class="quest-name">${q.name}</div>
+                            <div class="quest-desc">${q.desc}</div>
+                            <div class="quest-track">
+                                <div class="quest-fill" style="width:${q.done ? 100 : pct}%; background:${q.done ? '#2D6A4F' : '#52B788'}" data-w="${q.done ? 100 : pct}"></div>
+                            </div>
+                        </div>
+                        <div class="quest-right">
+                            ${q.done
+                            ? `<div class="quest-done">✅</div>`
+                            : `<div class="quest-reward" style="background:${q.rewardBg};color:${q.rewardTxt}">${q.reward}</div>
+                                   <div class="quest-progress-label">${q.progress}/${q.total}</div>`
+                        }
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            // ══════════════════════════
+            // RENDER BADGES
+            // ══════════════════════════
+
+            function renderBadges() {
+                const unlocked = badges.filter(b => b.unlocked).length;
+                document.getElementById('badgeCount').textContent = `${unlocked}/${badges.length} unlocked`;
+                document.getElementById('badgesGrid').innerHTML = badges.map((b, i) => `
+                    <div class="badge-item ${b.unlocked ? '' : 'locked'}" style="animation:fadeUp 0.3s ease ${i * 0.04}s both">
+                        <div class="badge-emoji">${b.emoji}</div>
+                        <div class="badge-name">${b.name}</div>
+                    </div>
+                `).join('');
+            }
+
+            // ══════════════════════════
+            // RENDER LEADERBOARD
+            // ══════════════════════════
+
+            function renderLeaderboard() {
+                const rankClass = r => r === 1 ? 'gold' : r === 2 ? 'silver' : r === 3 ? 'bronze' : '';
+                const rankLabel = r => r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : r;
+
+                document.getElementById('leaderboard').innerHTML = leaderboardData.map(p => `
+                    <div class="lb-item ${p.me ? 'me' : ''}">
+                        <div class="lb-rank ${rankClass(p.rank)}">${rankLabel(p.rank)}</div>
+                        <div class="lb-avatar" style="background:${p.bg}">${p.initials}</div>
+                        <div class="lb-name">${p.name} ${p.me ? '<span style="font-size:0.7rem;color:var(--green);font-weight:600;">(you)</span>' : ''}
+                            <small>${p.trees} trees 🌲</small>
+                        </div>
+                        <div class="lb-pts">${p.pts.toLocaleString()}</div>
+                    </div>
+                `).join('');
+            }
+
+            // ══════════════════════════
+            // RENDER ACTIVITY FEED
+            // ══════════════════════════
+
+            function renderActivity() {
+                document.getElementById('activityFeed').innerHTML = activities.map((a, i) => `
+                    <div class="activity-item" style="animation:fadeUp 0.3s ease ${i * 0.06}s both">
+                        <div class="act-dot" style="background:${a.bg}">${a.icon}</div>
+                        <div class="act-body">
+                            <div class="act-text">${a.text}</div>
+                            <div class="act-time">${a.time}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // ══════════════════════════
+            // RENDER ECO HABITAT
+            // ══════════════════════════
+
+            function makeSVGTree(t, size) {
+                const trunk = '#5C4033';
+                if (t.type === 'forum') {
+                    return `<svg width="${size}" height="${size * 1.2}" viewBox="0 0 60 72" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="27" y="52" width="6" height="16" rx="2" fill="${trunk}"/>
+                        <circle cx="30" cy="30" r="22" fill="${t.color1}"/>
+                        <circle cx="18" cy="26" r="12" fill="${t.color2}" opacity="0.85"/>
+                        <circle cx="42" cy="24" r="11" fill="${t.color2}" opacity="0.85"/>
+                        <circle cx="30" cy="16" r="13" fill="${t.color2}" opacity="0.9"/>
+                    </svg>`;
+                } else if (t.type === 'streak') {
+                    return `<svg width="${size}" height="${size * 1.2}" viewBox="0 0 60 72" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="27" y="54" width="6" height="14" rx="2" fill="${trunk}"/>
+                        <ellipse cx="30" cy="30" rx="18" ry="22" fill="${t.color1}"/>
+                        <ellipse cx="30" cy="24" rx="13" ry="16" fill="${t.color2}"/>
+                        <ellipse cx="30" cy="18" rx="8" ry="10" fill="#A7F3D0" opacity="0.6"/>
+                    </svg>`;
+                } else if (t.type === 'eco') {
+                    return `<svg width="${size * 1.1}" height="${size * 1.2}" viewBox="0 0 66 72" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="30" y="50" width="6" height="18" rx="2" fill="${trunk}"/>
+                        <ellipse cx="33" cy="32" rx="28" ry="18" fill="${t.color1}"/>
+                        <ellipse cx="33" cy="26" rx="20" ry="14" fill="${t.color2}"/>
+                        <circle cx="15" cy="36" r="8" fill="${t.color1}"/>
+                        <circle cx="51" cy="34" r="8" fill="${t.color1}"/>
+                    </svg>`;
+                } else {
+                    return `<svg width="${size * 0.9}" height="${size * 1.3}" viewBox="0 0 54 78" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="24" y="58" width="6" height="16" rx="2" fill="${trunk}"/>
+                        <polygon points="27,6 46,40 8,40" fill="${t.color1}"/>
+                        <polygon points="27,18 48,52 6,52" fill="${t.color2}"/>
+                        <polygon points="27,30 46,60 8,60" fill="${t.color1}" opacity="0.9"/>
+                    </svg>`;
+                }
+            }
+
+            function renderHabitat() {
+                const scene = document.getElementById('habitatScene');
+
+                // Stars
+                for (let i = 0; i < 30; i++) {
+                    const s = document.createElement('div');
+                    s.className = 'hab-star';
+                    const sz = Math.random() * 2 + 0.5;
+                    s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random() * 100}%;top:${Math.random() * 45}%;--d:${2 + Math.random() * 3}s;--dl:${Math.random() * 3}s;`;
+                    scene.appendChild(s);
+                }
+
+                // Moon
+                const moon = document.createElement('div');
+                moon.className = 'hab-moon';
+                scene.appendChild(moon);
+
+                // Ground
+                const gb = document.createElement('div'); gb.className = 'hab-ground-back'; scene.appendChild(gb);
+                const gf = document.createElement('div'); gf.className = 'hab-ground-front'; scene.appendChild(gf);
+
+                // Trees
+                const treeWrap = document.createElement('div');
+                treeWrap.className = 'hab-trees';
+                habTrees.forEach((t, i) => {
+                    const div = document.createElement('div');
+                    div.className = 'hab-tree';
+                    div.style.cssText = `left:${t.x}px; --grow-d:0.5s; --grow-dl:${i * 0.1}s;`;
+                    div.innerHTML = makeSVGTree(t, t.size);
+                    div.title = `${t.type} tree — click for details`;
+                    div.onclick = () => showToast('🌲', `This is your ${t.type} tree!`);
+                    treeWrap.appendChild(div);
+                });
+                scene.appendChild(treeWrap);
+
+                // Fireflies
+                for (let i = 0; i < 8; i++) {
+                    const f = document.createElement('div');
+                    f.className = 'hab-firefly';
+                    f.style.cssText = `left:${15 + Math.random() * 70}%;top:${30 + Math.random() * 40}%;--ffd:${3 + Math.random() * 4}s;--ffdl:${Math.random() * 3}s;--ffx:${(Math.random() - .5) * 50}px;--ffy:${(Math.random() - .5) * 30}px;`;
+                    scene.appendChild(f);
+                }
+            }
+
+            // ══════════════════════════
+            // CHALLENGE TIMER
+            // ══════════════════════════
+
+            function updateTimer() {
+                const now = new Date();
+                const midnight = new Date(now);
+                midnight.setHours(24, 0, 0, 0);
+                const diff = midnight - now;
+                const h = String(Math.floor(diff / 3600000)).padStart(2, '0');
+                const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+                const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+                const el = document.getElementById('challengeTimer');
+                if (el) el.textContent = `Resets in ${h}:${m}:${s}`;
+            }
+
+            // ══════════════════════════
+            // TOAST
+            // ══════════════════════════
+
+            function showToast(icon, msg) {
+                const t = document.getElementById('toast');
+                document.getElementById('toastIcon').textContent = icon;
+                document.getElementById('toastMsg').textContent = msg;
+                t.classList.add('show');
+                setTimeout(() => t.classList.remove('show'), 3200);
+            }
+
+            function viewForest() {
+                showToast('🌳', 'Opening your forest...');
+                setTimeout(() => { window.location.href = '/Home/Forest'; }, 800);
+            }
+
+            // ══════════════════════════
+            // KEYFRAMES (injected)
+            // ══════════════════════════
+
+            const style = document.createElement('style');
+            style.textContent = `
+                            @@keyframes fadeUp {
+                    from { opacity:0; transform:translateY(10px); }
+                    to { opacity:1; transform:translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // ══════════════════════════
+            // INIT
+            // ══════════════════════════
+
+            renderSubjects();
+            renderQuests();
+            renderBadges();
+            renderLeaderboard();
+            renderActivity();
+            renderHabitat();
+            updateTimer();
+            setInterval(updateTimer, 1000);
+
+            setTimeout(() => {
+                document.getElementById('wbXpFill').style.width = '78%';
+                document.getElementById('habXpFill').style.width = '68%';
+            }, 300);
+
+            // Welcome toast after load
+            setTimeout(() => showToast('👋', 'Welcome back! 14-day streak active 🔥'), 1000);
+    </script>
+</body>
+</html>

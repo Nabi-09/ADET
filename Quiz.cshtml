@@ -1,0 +1,1591 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOLA – Study & Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+            *, *::before, *::after {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            :root {
+                --bg: #F5F2EB;
+                --surface: #FFFCF5;
+                --surface2: #F0EDE4;
+                --text: #1A1814;
+                --text-muted: #7A7468;
+                --accent: #2D6A4F;
+                --accent-light: #D8F3DC;
+                --accent-dark: #1B4332;
+                --warm: #E76F2B;
+                --warm-light: #FDE8D8;
+                --blue: #2166A8;
+                --blue-light: #D6EAF8;
+                --danger: #C0392B;
+                --danger-light: #FADBD8;
+                --border: rgba(26,24,20,0.12);
+                --border-strong: rgba(26,24,20,0.22);
+                --shadow: 0 2px 12px rgba(26,24,20,0.08);
+                --shadow-lg: 0 8px 32px rgba(26,24,20,0.12);
+            }
+
+            body {
+                font-family: 'DM Sans', sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                min-height: 100vh;
+                line-height: 1.6;
+            }
+
+            /* NAV */
+            nav {
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                padding: 0 2rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                height: 60px;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+
+            .nav-logo {
+                font-family: 'Syne', sans-serif;
+                font-weight: 800;
+                font-size: 1.4rem;
+                color: var(--accent);
+                letter-spacing: -0.02em;
+            }
+
+                .nav-logo span {
+                    color: var(--warm);
+                }
+
+            .nav-tabs {
+                display: flex;
+                gap: 0.25rem;
+                background: var(--surface2);
+                padding: 4px;
+                border-radius: 10px;
+                border: 1px solid var(--border);
+                margin: auto;
+            }
+
+            .nav-tab {
+                padding: 6px 18px;
+                border-radius: 7px;
+                border: none;
+                background: transparent;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.88rem;
+                font-weight: 500;
+                color: var(--text-muted);
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+                .nav-tab.active {
+                    background: var(--surface);
+                    color: var(--text);
+                    box-shadow: 0 1px 4px rgba(26,24,20,0.1);
+                }
+
+            .eco-badge {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                background: var(--accent-light);
+                color: var(--accent-dark);
+                padding: 6px 14px;
+                border-radius: 50px;
+                font-size: 0.85rem;
+                font-weight: 500;
+            }
+
+            /* PAGES */
+            .page {
+                display: none;
+                padding: 2rem;
+                max-width: 860px;
+                margin: 0 auto;
+            }
+
+                .page.active {
+                    display: block;
+                }
+
+            /* ────── FLASHCARD PAGE ────── */
+            .flashcard-controls {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 2rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .page-heading {
+                font-family: 'Syne', sans-serif;
+                font-size: 1.6rem;
+                font-weight: 700;
+                letter-spacing: -0.03em;
+            }
+
+            .topic-pills {
+                display: flex;
+                gap: 0.5rem;
+                flex-wrap: wrap;
+            }
+
+            .pill {
+                padding: 5px 14px;
+                border-radius: 50px;
+                font-size: 0.82rem;
+                font-weight: 500;
+                border: 1px solid var(--border);
+                background: var(--surface);
+                color: var(--text-muted);
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+                .pill.active {
+                    background: var(--accent);
+                    color: #fff;
+                    border-color: var(--accent);
+                }
+
+            /* Flashcard Scene */
+            .fc-scene {
+                perspective: 1200px;
+                width: 100%;
+                max-width: 600px;
+                height: 320px;
+                margin: 0 auto 2rem;
+                cursor: pointer;
+            }
+
+            .fc-inner {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                transform-style: preserve-3d;
+                transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+            }
+
+            .fc-scene.flipped .fc-inner {
+                transform: rotateY(180deg);
+            }
+
+            .fc-face {
+                position: absolute;
+                inset: 0;
+                backface-visibility: hidden;
+                border-radius: 20px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                padding: 2.5rem;
+                text-align: center;
+            }
+
+            .fc-front {
+                background: var(--surface);
+                border: 1px solid var(--border-strong);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .fc-back {
+                background: var(--accent);
+                border: 1px solid var(--accent-dark);
+                box-shadow: var(--shadow-lg);
+                transform: rotateY(180deg);
+            }
+
+            .fc-label {
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                margin-bottom: 1rem;
+                opacity: 0.5;
+            }
+
+            .fc-front .fc-label {
+                color: var(--text);
+            }
+
+            .fc-back .fc-label {
+                color: #fff;
+            }
+
+            .fc-question {
+                font-family: 'Syne', sans-serif;
+                font-size: 1.25rem;
+                font-weight: 600;
+                color: var(--text);
+                line-height: 1.5;
+            }
+
+            .fc-answer {
+                font-size: 1.1rem;
+                color: #fff;
+                line-height: 1.6;
+                font-weight: 400;
+            }
+
+            .fc-hint {
+                margin-top: 1.2rem;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+                display: flex;
+                align-items: center;
+                gap: 5px;
+            }
+
+            .fc-back .fc-hint {
+                color: rgba(255,255,255,0.6);
+            }
+
+            .fc-nav {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .fc-counter {
+                font-family: 'Syne', sans-serif;
+                font-size: 1rem;
+                font-weight: 700;
+                min-width: 80px;
+                text-align: center;
+            }
+
+            .icon-btn {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                border: 1px solid var(--border-strong);
+                background: var(--surface);
+                color: var(--text);
+                font-size: 1.3rem;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.2s;
+                box-shadow: var(--shadow);
+            }
+
+                .icon-btn:hover {
+                    background: var(--surface2);
+                    transform: scale(1.05);
+                }
+
+                .icon-btn:disabled {
+                    opacity: 0.3;
+                    cursor: not-allowed;
+                    transform: none;
+                }
+
+            .fc-known-bar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .known-btn {
+                padding: 0.8rem;
+                border-radius: 12px;
+                border: 1.5px solid;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.9rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+                .known-btn.yes {
+                    background: var(--accent-light);
+                    border-color: var(--accent);
+                    color: var(--accent-dark);
+                }
+
+                .known-btn.no {
+                    background: var(--warm-light);
+                    border-color: var(--warm);
+                    color: #7B3015;
+                }
+
+                .known-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: var(--shadow);
+                }
+
+            .fc-progress-dots {
+                display: flex;
+                justify-content: center;
+                gap: 6px;
+                margin: 1.5rem 0 0;
+                flex-wrap: wrap;
+            }
+
+            .progress-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--border-strong);
+                transition: background 0.3s;
+            }
+
+                .progress-dot.known {
+                    background: var(--accent);
+                }
+
+                .progress-dot.unknown {
+                    background: var(--warm);
+                }
+
+                .progress-dot.current {
+                    background: var(--blue);
+                    transform: scale(1.4);
+                }
+
+            /* ────── QUIZ PAGE ────── */
+            .quiz-top {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .quiz-progress-wrap {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .quiz-progress-bar {
+                height: 6px;
+                background: var(--surface2);
+                border-radius: 6px;
+                overflow: hidden;
+                border: 1px solid var(--border);
+            }
+
+            .quiz-progress-fill {
+                height: 100%;
+                background: linear-gradient(90deg, var(--accent), #52B788);
+                border-radius: 6px;
+                transition: width 0.4s ease;
+            }
+
+            .quiz-progress-label {
+                font-size: 0.8rem;
+                color: var(--text-muted);
+            }
+
+            .timer-circle {
+                width: 72px;
+                height: 72px;
+                border-radius: 50%;
+                background: var(--surface);
+                border: 3px solid var(--border);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                box-shadow: var(--shadow);
+                transition: border-color 0.3s;
+            }
+
+                .timer-circle.warning {
+                    border-color: var(--warm);
+                }
+
+                .timer-circle.danger {
+                    border-color: var(--danger);
+                    animation: pulse 0.8s infinite;
+                }
+
+            @@keyframes pulse {
+                0%, 100% {
+                    transform: scale(1);
+                }
+
+                50% {
+                    transform: scale(1.04);
+                }
+            }
+
+            .timer-num {
+                font-family: 'Syne', sans-serif;
+                font-size: 1.3rem;
+                font-weight: 700;
+                line-height: 1;
+            }
+
+            .timer-unit {
+                font-size: 0.65rem;
+                color: var(--text-muted);
+            }
+
+            .score-live {
+                text-align: right;
+                font-size: 0.8rem;
+                color: var(--text-muted);
+            }
+
+                .score-live strong {
+                    font-family: 'Syne', sans-serif;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    color: var(--accent);
+                    display: block;
+                }
+
+            .question-card {
+                background: var(--surface);
+                border-radius: 20px;
+                border: 1px solid var(--border);
+                box-shadow: var(--shadow-lg);
+                padding: 2.5rem;
+                margin-bottom: 1.5rem;
+                animation: slideUp 0.3s ease;
+            }
+
+            @@keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(16px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .q-category {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: var(--accent-light);
+                color: var(--accent-dark);
+                font-size: 0.75rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                padding: 4px 12px;
+                border-radius: 50px;
+                margin-bottom: 1.2rem;
+            }
+
+            .q-text {
+                font-family: 'Syne', sans-serif;
+                font-size: 1.2rem;
+                font-weight: 600;
+                line-height: 1.55;
+                margin-bottom: 1.8rem;
+            }
+
+            .options-grid {
+                display: grid;
+                gap: 0.75rem;
+            }
+
+            .option-btn {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 1rem 1.25rem;
+                border-radius: 12px;
+                border: 1.5px solid var(--border);
+                background: var(--bg);
+                cursor: pointer;
+                transition: all 0.2s;
+                text-align: left;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.95rem;
+                color: var(--text);
+            }
+
+                .option-btn:hover:not(:disabled) {
+                    border-color: var(--accent);
+                    background: var(--accent-light);
+                    transform: translateX(4px);
+                }
+
+                .option-btn.selected {
+                    border-color: var(--blue);
+                    background: var(--blue-light);
+                }
+
+                .option-btn.correct {
+                    border-color: var(--accent);
+                    background: var(--accent-light);
+                    animation: correctPop 0.3s ease;
+                }
+
+            @@keyframes correctPop {
+                0% {
+                    transform: scale(1);
+                }
+
+                50% {
+                    transform: scale(1.02);
+                }
+
+                100% {
+                    transform: scale(1);
+                }
+            }
+
+            .option-btn.incorrect {
+                border-color: var(--danger);
+                background: var(--danger-light);
+            }
+
+            .option-btn:disabled {
+                cursor: default;
+            }
+
+            .opt-letter {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+                background: var(--surface);
+                border: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 0.85rem;
+                flex-shrink: 0;
+                transition: all 0.2s;
+            }
+
+            .option-btn.selected .opt-letter {
+                background: var(--blue);
+                color: #fff;
+                border-color: var(--blue);
+            }
+
+            .option-btn.correct .opt-letter {
+                background: var(--accent);
+                color: #fff;
+                border-color: var(--accent);
+            }
+
+            .option-btn.incorrect .opt-letter {
+                background: var(--danger);
+                color: #fff;
+                border-color: var(--danger);
+            }
+
+            .quiz-actions {
+                display: flex;
+                justify-content: flex-end;
+                gap: 0.75rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.6rem;
+                border-radius: 10px;
+                border: 1.5px solid;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.9rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.2s;
+            }
+
+            .btn-ghost {
+                background: transparent;
+                border-color: var(--border-strong);
+                color: var(--text-muted);
+            }
+
+                .btn-ghost:hover {
+                    background: var(--surface2);
+                    color: var(--text);
+                }
+
+            .btn-primary {
+                background: var(--accent);
+                border-color: var(--accent-dark);
+                color: #fff;
+                box-shadow: 0 2px 8px rgba(45,106,79,0.3);
+            }
+
+                .btn-primary:hover {
+                    background: var(--accent-dark);
+                    transform: translateY(-1px);
+                }
+
+                .btn-primary:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                    transform: none;
+                }
+
+            .feedback-box {
+                background: var(--surface2);
+                border-radius: 12px;
+                padding: 1rem 1.25rem;
+                margin-bottom: 1.5rem;
+                font-size: 0.9rem;
+                border-left: 3px solid var(--accent);
+                display: none;
+            }
+
+                .feedback-box.show {
+                    display: block;
+                }
+
+                .feedback-box.wrong {
+                    border-left-color: var(--danger);
+                }
+
+                .feedback-box .fb-title {
+                    font-weight: 600;
+                    margin-bottom: 0.3rem;
+                }
+
+            /* ────── DASHBOARD PAGE ────── */
+            .dash-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .stat-card {
+                background: var(--surface);
+                border-radius: 16px;
+                border: 1px solid var(--border);
+                padding: 1.25rem 1.5rem;
+                box-shadow: var(--shadow);
+            }
+
+            .stat-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.2rem;
+                margin-bottom: 0.75rem;
+            }
+
+                .stat-icon.green {
+                    background: var(--accent-light);
+                }
+
+                .stat-icon.orange {
+                    background: var(--warm-light);
+                }
+
+                .stat-icon.blue {
+                    background: var(--blue-light);
+                }
+
+                .stat-icon.purple {
+                    background: #EDE9FE;
+                }
+
+            .stat-val {
+                font-family: 'Syne', sans-serif;
+                font-size: 2rem;
+                font-weight: 800;
+                line-height: 1;
+                letter-spacing: -0.04em;
+            }
+
+            .stat-label {
+                font-size: 0.8rem;
+                color: var(--text-muted);
+                margin-top: 0.25rem;
+            }
+
+            .section-title {
+                font-family: 'Syne', sans-serif;
+                font-size: 1.1rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .history-table {
+                background: var(--surface);
+                border-radius: 16px;
+                border: 1px solid var(--border);
+                overflow: hidden;
+                margin-bottom: 2rem;
+                box-shadow: var(--shadow);
+            }
+
+            .ht-header {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+                padding: 0.75rem 1.25rem;
+                background: var(--surface2);
+                font-size: 0.78rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.07em;
+                color: var(--text-muted);
+                border-bottom: 1px solid var(--border);
+            }
+
+            .ht-row {
+                display: grid;
+                grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+                padding: 0.9rem 1.25rem;
+                border-bottom: 1px solid var(--border);
+                align-items: center;
+                font-size: 0.88rem;
+                transition: background 0.15s;
+            }
+
+                .ht-row:last-child {
+                    border-bottom: none;
+                }
+
+                .ht-row:hover {
+                    background: var(--surface2);
+                }
+
+            .ht-topic {
+                font-weight: 500;
+            }
+
+            .score-badge {
+                display: inline-flex;
+                padding: 3px 10px;
+                border-radius: 50px;
+                font-size: 0.8rem;
+                font-weight: 600;
+            }
+
+                .score-badge.high {
+                    background: var(--accent-light);
+                    color: var(--accent-dark);
+                }
+
+                .score-badge.mid {
+                    background: var(--warm-light);
+                    color: #7B3015;
+                }
+
+                .score-badge.low {
+                    background: var(--danger-light);
+                    color: #7B1D1D;
+                }
+
+            .bar-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 0.82rem;
+            }
+
+            .mini-bar-wrap {
+                flex: 1;
+                height: 6px;
+                background: var(--surface2);
+                border-radius: 6px;
+                overflow: hidden;
+            }
+
+            .mini-bar {
+                height: 100%;
+                border-radius: 6px;
+                background: var(--accent);
+                transition: width 1s ease;
+            }
+
+                .mini-bar.orange {
+                    background: var(--warm);
+                }
+
+                .mini-bar.blue {
+                    background: var(--blue);
+                }
+
+            .topic-bars {
+                background: var(--surface);
+                border-radius: 16px;
+                border: 1px solid var(--border);
+                padding: 1.5rem;
+                box-shadow: var(--shadow);
+                margin-bottom: 2rem;
+            }
+
+            .topic-bar-row {
+                display: grid;
+                grid-template-columns: 150px 1fr 50px;
+                align-items: center;
+                gap: 1rem;
+                margin-bottom: 0.9rem;
+            }
+
+                .topic-bar-row:last-child {
+                    margin-bottom: 0;
+                }
+
+            .topic-bar-label {
+                font-size: 0.85rem;
+                font-weight: 500;
+            }
+
+            .topic-bar-bg {
+                height: 10px;
+                background: var(--surface2);
+                border-radius: 6px;
+                overflow: hidden;
+            }
+
+            .topic-bar-fill {
+                height: 100%;
+                border-radius: 6px;
+                background: linear-gradient(90deg, var(--accent), #52B788);
+                transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+            }
+
+            .topic-bar-pct {
+                font-size: 0.82rem;
+                font-weight: 600;
+                color: var(--accent);
+                text-align: right;
+            }
+
+            /* Results overlay */
+            .results-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(26,24,20,0.6);
+                z-index: 200;
+                align-items: center;
+                justify-content: center;
+                padding: 1rem;
+            }
+
+                .results-overlay.show {
+                    display: flex;
+                }
+
+            .results-modal {
+                background: var(--surface);
+                border-radius: 24px;
+                padding: 3rem 2.5rem;
+                max-width: 520px;
+                width: 100%;
+                box-shadow: 0 20px 60px rgba(26,24,20,0.25);
+                text-align: center;
+                animation: modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+            }
+
+            @@keyframes modalIn {
+                from {
+                    opacity: 0;
+                    transform: scale(0.85) translateY(20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: scale(1) translateY(0);
+                }
+            }
+
+            .result-trophy {
+                font-size: 4rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .result-title {
+                font-family: 'Syne', sans-serif;
+                font-size: 1.8rem;
+                font-weight: 800;
+                margin-bottom: 0.25rem;
+            }
+
+            .result-subtitle {
+                color: var(--text-muted);
+                font-size: 0.95rem;
+                margin-bottom: 2rem;
+            }
+
+            .result-score-ring {
+                width: 130px;
+                height: 130px;
+                border-radius: 50%;
+                background: conic-gradient(var(--accent) 0%, var(--accent-light) 0%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 2rem;
+                position: relative;
+            }
+
+                .result-score-ring::before {
+                    content: '';
+                    position: absolute;
+                    inset: 10px;
+                    border-radius: 50%;
+                    background: var(--surface);
+                }
+
+            .result-score-inner {
+                position: relative;
+                z-index: 1;
+                text-align: center;
+            }
+
+            .result-pct {
+                font-family: 'Syne', sans-serif;
+                font-size: 2.2rem;
+                font-weight: 800;
+                line-height: 1;
+            }
+
+            .result-pct-label {
+                font-size: 0.75rem;
+                color: var(--text-muted);
+            }
+
+            .result-stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .rs-item {
+                background: var(--surface2);
+                border-radius: 12px;
+                padding: 0.8rem;
+            }
+
+            .rs-val {
+                font-family: 'Syne', sans-serif;
+                font-size: 1.6rem;
+                font-weight: 800;
+            }
+
+            .rs-label {
+                font-size: 0.75rem;
+                color: var(--text-muted);
+            }
+
+            .eco-earn {
+                background: var(--accent-light);
+                border: 1px solid var(--accent);
+                border-radius: 14px;
+                padding: 1rem 1.5rem;
+                margin-bottom: 1.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .eco-earn-label {
+                font-size: 0.85rem;
+                color: var(--accent-dark);
+            }
+
+            .eco-earn-pts {
+                font-family: 'Syne', sans-serif;
+                font-size: 1.6rem;
+                font-weight: 800;
+                color: var(--accent-dark);
+            }
+
+            .result-actions {
+                display: flex;
+                gap: 0.75rem;
+                justify-content: center;
+            }
+
+            /* responsive */
+            @@media (max-width: 600px) {
+                nav {
+                    padding: 0 1rem;
+                }
+
+                .page {
+                    padding: 1.25rem;
+                }
+
+                .ht-header, .ht-row {
+                    grid-template-columns: 2fr 1fr 1fr;
+                }
+
+                    .ht-header .col-time, .ht-header .col-eco,
+                    .ht-row .col-time, .ht-row .col-eco {
+                        display: none;
+                    }
+
+                .topic-bar-row {
+                    grid-template-columns: 100px 1fr 40px;
+                }
+            }
+    </style>
+</head>
+<body>
+        <div class="bg-decoration leaf-1"></div>
+        <div class="bg-decoration leaf-2"></div>
+        <div class="bg-decoration circle-1"></div>
+
+        <!-- rest of your page content -->
+
+    <nav>
+        <div class="nav-logo">HOLA</div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showPage('flashcards')">🃏 Flashcards</button>
+            <button class="nav-tab" onclick="showPage('quiz')">🎯 Quiz</button>
+            <button class="nav-tab" onclick="showPage('dashboard')">📊 Dashboard</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <div class="eco-badge">🌱 <span id="totalEco">666</span> pts</div>
+            <a asp-controller="Home" asp-action="Index" class="eco-badge"
+               style="text-decoration:none; background:var(--accent-light); color:var(--accent-dark);">
+                Home
+            </a>
+        </div>
+    </nav>
+
+    <!-- ═══════════ FLASHCARDS ═══════════ -->
+    <div class="page active" id="page-flashcards">
+        <div class="flashcard-controls">
+            <div class="page-heading">Flashcards</div>
+            <div class="topic-pills" id="fcTopicPills"></div>
+        </div>
+
+        <div class="fc-scene" id="fcScene" onclick="flipCard()">
+            <div class="fc-inner" id="fcInner">
+                <div class="fc-face fc-front">
+                    <div class="fc-label">Question</div>
+                    <div class="fc-question" id="fcQuestion"></div>
+                    <div class="fc-hint">👆 Tap to reveal answer</div>
+                </div>
+                <div class="fc-face fc-back">
+                    <div class="fc-label">Answer</div>
+                    <div class="fc-answer" id="fcAnswer"></div>
+                    <div class="fc-hint">🌿 Rate yourself below</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fc-nav">
+            <button class="icon-btn" id="fcPrev" onclick="fcMove(-1)">←</button>
+            <div class="fc-counter"><span id="fcCurrent">1</span> / <span id="fcTotal">—</span></div>
+            <button class="icon-btn" id="fcNext" onclick="fcMove(1)">→</button>
+        </div>
+
+        <div class="fc-known-bar">
+            <button class="known-btn no" onclick="markCard(false)">✗ Still Learning</button>
+            <button class="known-btn yes" onclick="markCard(true)">✓ Got It!</button>
+        </div>
+
+        <div class="fc-progress-dots" id="fcDots"></div>
+    </div>
+
+    <!-- ═══════════ QUIZ ═══════════ -->
+    <div class="page" id="page-quiz">
+        <div class="quiz-top">
+            <div class="quiz-progress-wrap">
+                <div class="quiz-progress-label">Question <span id="qNum">1</span> of <span id="qTotal">10</span></div>
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-fill" id="qProgressFill" style="width:0%"></div>
+                </div>
+            </div>
+            <div class="timer-circle" id="timerCircle">
+                <div class="timer-num" id="timerNum">05:00</div>
+                <div class="timer-unit">left</div>
+            </div>
+            <div class="score-live">
+                <strong id="livePts">0</strong>
+                points
+            </div>
+        </div>
+
+        <div class="question-card" id="questionCard">
+            <div class="q-category" id="qCategory"></div>
+            <div class="q-text" id="qText"></div>
+            <div class="options-grid" id="optionsGrid"></div>
+        </div>
+
+        <div class="feedback-box" id="feedbackBox">
+            <div class="fb-title" id="fbTitle"></div>
+            <div id="fbBody"></div>
+        </div>
+
+        <div class="quiz-actions">
+            <button class="btn btn-ghost" onclick="skipQuestion()">Skip</button>
+            <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()" disabled>Submit Answer</button>
+        </div>
+    </div>
+
+    <!-- ═══════════ DASHBOARD ═══════════ -->
+    <div class="page" id="page-dashboard">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2rem; flex-wrap:wrap; gap:1rem;">
+            <div class="page-heading">Your Progress</div>
+            <div style="font-size:0.85rem; color:var(--text-muted);">Last 30 days</div>
+        </div>
+
+        <div class="dash-grid" id="dashStats"></div>
+
+        <div class="section-title">📈 Performance by Topic</div>
+        <div class="topic-bars" id="topicBars"></div>
+
+        <div class="section-title">🗂️ Quiz History</div>
+        <div class="history-table">
+            <div class="ht-header">
+                <div>Topic</div>
+                <div>Score</div>
+                <div>Correct</div>
+                <div class="col-time">Time</div>
+                <div class="col-eco">Eco pts</div>
+            </div>
+            <div id="historyRows"></div>
+        </div>
+    </div>
+
+    <!-- RESULTS MODAL -->
+    <div class="results-overlay" id="resultsOverlay">
+        <div class="results-modal">
+            <div class="result-trophy" id="resultTrophy">🏆</div>
+            <div class="result-title" id="resultTitle">Quiz Complete!</div>
+            <div class="result-subtitle" id="resultSubtitle"></div>
+            <div class="result-score-ring" id="scoreRing">
+                <div class="result-score-inner">
+                    <div class="result-pct" id="resultPct">0%</div>
+                    <div class="result-pct-label">score</div>
+                </div>
+            </div>
+            <div class="result-stats">
+                <div class="rs-item">
+                    <div class="rs-val" id="rsCorrect" style="color:var(--accent)">0</div>
+                    <div class="rs-label">Correct</div>
+                </div>
+                <div class="rs-item">
+                    <div class="rs-val" id="rsIncorrect" style="color:var(--danger)">0</div>
+                    <div class="rs-label">Wrong</div>
+                </div>
+                <div class="rs-item">
+                    <div class="rs-val" id="rsSkipped" style="color:var(--text-muted)">0</div>
+                    <div class="rs-label">Skipped</div>
+                </div>
+            </div>
+            <div class="eco-earn">
+                <div>
+                    <div style="font-weight:600; color:var(--accent-dark)">🌱 Eco-Points Earned</div>
+                    <div class="eco-earn-label">Keep it up to grow your forest!</div>
+                </div>
+                <div class="eco-earn-pts" id="rsEco">0</div>
+            </div>
+            <div class="result-actions">
+                <button class="btn btn-ghost" onclick="closeResults()">Back to Menu</button>
+                <button class="btn btn-primary" onclick="retakeQuiz()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+            // ═══════════════════════════════════════
+            // MOCK DATA ARRAYS
+            // ═══════════════════════════════════════
+
+            const flashcardSets = {
+                "Climate": [
+                    { q: "What is the greenhouse effect?", a: "The trapping of sun's heat by gases (CO₂, methane, etc.) in the atmosphere, warming Earth's surface." },
+                    { q: "Name the main greenhouse gases.", a: "Carbon dioxide (CO₂), methane (CH₄), nitrous oxide (N₂O), and water vapor." },
+                    { q: "What is a carbon footprint?", a: "The total greenhouse gas emissions caused by an individual, event, organization, or product." },
+                    { q: "Define climate vs. weather.", a: "Weather is short-term atmospheric conditions; climate is the long-term average pattern of weather in a region." },
+                    { q: "What is the Paris Agreement?", a: "A 2015 international treaty aiming to limit global warming to well below 2°C above pre-industrial levels." },
+                ],
+                "Ecology": [
+                    { q: "What is biodiversity?", a: "The variety of life on Earth — including all plants, animals, fungi, and microorganisms and their ecosystems." },
+                    { q: "Define a food chain.", a: "A linear sequence showing how nutrients and energy pass from one organism to the next." },
+                    { q: "What is symbiosis?", a: "A close, long-term interaction between two different species (mutualism, commensalism, or parasitism)." },
+                    { q: "What is an apex predator?", a: "A predator at the top of the food chain with no natural predators of its own." },
+                    { q: "What is deforestation?", a: "The large-scale removal of forest cover, often for agriculture, logging, or urban development." },
+                ],
+                "Green Tech": [
+                    { q: "How do solar panels work?", a: "Photovoltaic cells convert sunlight into electricity using the photoelectric effect." },
+                    { q: "What is a carbon offset?", a: "A reduction in emissions or increase in carbon storage to compensate for emissions elsewhere." },
+                    { q: "What is green computing?", a: "The practice of using computers and IT resources in an environmentally responsible way." },
+                    { q: "Define renewable energy.", a: "Energy from sources naturally replenished on a human timescale — sun, wind, rain, tides, waves, geothermal." },
+                    { q: "What is an EV?", a: "An electric vehicle powered by one or more electric motors using energy stored in rechargeable battery packs." },
+                ]
+            };
+
+            const quizQuestions = [
+                { category: "Climate", q: "What is the primary greenhouse gas contributing to climate change?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Helium"], correct: 1, explanation: "Carbon dioxide (CO₂) is the primary greenhouse gas emitted through human activities like burning fossil fuels." },
+                { category: "Ecology", q: "Which ecosystem has the highest biodiversity?", options: ["Desert", "Tundra", "Rainforest", "Grassland"], correct: 2, explanation: "Tropical rainforests cover only 6% of Earth's surface but contain over half of the world's species." },
+                { category: "Green Tech", q: "Which renewable energy source uses the sun's rays to generate electricity?", options: ["Wind Power", "Geothermal", "Hydroelectric", "Solar Power"], correct: 3, explanation: "Solar (photovoltaic) panels convert sunlight directly into electricity via the photoelectric effect." },
+                { category: "Climate", q: "What percentage of Earth's water is freshwater?", options: ["1%", "3%", "10%", "25%"], correct: 1, explanation: "Only ~3% of Earth's water is fresh, and most of that is locked in glaciers and ice caps." },
+                { category: "Ecology", q: "Which of these materials takes the longest to decompose?", options: ["Paper", "Apple core", "Cotton fabric", "Plastic bottle"], correct: 3, explanation: "Plastic bottles can take 400–1,000 years to decompose in a landfill environment." },
+                { category: "Green Tech", q: "What is green computing?", options: ["Gaming on eco-friendly hardware", "Using IT resources in an environmentally responsible way", "Building computers outdoors", "Using recycled circuit boards only"], correct: 1, explanation: "Green computing covers energy-efficient hardware, responsible disposal, and sustainable software design." },
+                { category: "Ecology", q: "What is the main cause of coral reef bleaching?", options: ["Overfishing", "Oil spills", "Rising ocean temperatures", "Ocean acidification"], correct: 2, explanation: "Rising sea temperatures stress corals, causing them to expel their algae and turn white (bleach)." },
+                { category: "Climate", q: "Which gas makes up most of Earth's atmosphere?", options: ["Oxygen", "Carbon Dioxide", "Hydrogen", "Nitrogen"], correct: 3, explanation: "Nitrogen makes up ~78% of Earth's atmosphere, followed by oxygen at ~21%." },
+                { category: "Green Tech", q: "What does 'carbon neutral' mean?", options: ["Emitting no carbon at all", "Balancing carbon emissions with carbon removal", "Using only nuclear energy", "Having no plastic waste"], correct: 1, explanation: "Carbon neutral means achieving net zero CO₂ emissions — balancing emissions produced with those removed." },
+                { category: "Ecology", q: "What is composting?", options: ["Burning organic waste", "Storing trash underground", "Decomposing organic waste into fertilizer", "Recycling plastic"], correct: 2, explanation: "Composting breaks down organic matter into nutrient-rich humus used to enrich soil." },
+            ];
+
+            const quizHistory = [
+                { topic: "Climate Science", score: 90, correct: 9, total: 10, time: "3:45", eco: 90 },
+                { topic: "Ecology Basics", score: 70, correct: 7, total: 10, time: "4:12", eco: 70 },
+                { topic: "Green Technology", score: 80, correct: 8, total: 10, time: "3:58", eco: 80 },
+                { topic: "Environmental Science", score: 60, correct: 6, total: 10, time: "5:00", eco: 60 },
+                { topic: "Biodiversity", score: 100, correct: 10, total: 10, time: "3:22", eco: 100 },
+            ];
+
+            const topicPerformance = [
+                { topic: "Climate Science", pct: 82 },
+                { topic: "Ecology", pct: 76 },
+                { topic: "Green Technology", pct: 88 },
+                { topic: "Biodiversity", pct: 94 },
+                { topic: "Sustainability", pct: 65 },
+            ];
+
+            // ═══════════════════════════════════════
+            // NAVIGATION
+            // ═══════════════════════════════════════
+
+            function showPage(name) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.getElementById('page-' + name).classList.add('active');
+                event.currentTarget.classList.add('active');
+                if (name === 'dashboard') renderDashboard();
+                if (name === 'quiz') initQuiz();
+                if (name === 'flashcards') initFlashcards();
+            }
+
+            // ═══════════════════════════════════════
+            // FLASHCARDS
+            // ═══════════════════════════════════════
+
+            let fcTopic = 'Climate';
+            let fcIndex = 0;
+            let fcCards = [];
+            let fcKnown = [];
+
+            function initFlashcards() {
+                const pillsEl = document.getElementById('fcTopicPills');
+                pillsEl.innerHTML = '';
+                Object.keys(flashcardSets).forEach(topic => {
+                    const p = document.createElement('button');
+                    p.className = 'pill' + (topic === fcTopic ? ' active' : '');
+                    p.textContent = topic;
+                    p.onclick = () => {
+                        fcTopic = topic;
+                        fcIndex = 0;
+                        document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+                        p.classList.add('active');
+                        loadFCTopic();
+                    };
+                    pillsEl.appendChild(p);
+                });
+                loadFCTopic();
+            }
+
+            function loadFCTopic() {
+                fcCards = flashcardSets[fcTopic];
+                fcKnown = Array(fcCards.length).fill(null);
+                document.getElementById('fcScene').classList.remove('flipped');
+                renderFC();
+                renderDots();
+            }
+
+            function renderFC() {
+                const card = fcCards[fcIndex];
+                document.getElementById('fcQuestion').textContent = card.q;
+                document.getElementById('fcAnswer').textContent = card.a;
+                document.getElementById('fcCurrent').textContent = fcIndex + 1;
+                document.getElementById('fcTotal').textContent = fcCards.length;
+                document.getElementById('fcScene').classList.remove('flipped');
+                document.getElementById('fcPrev').disabled = fcIndex === 0;
+                document.getElementById('fcNext').disabled = fcIndex === fcCards.length - 1;
+                renderDots();
+            }
+
+            function renderDots() {
+                const el = document.getElementById('fcDots');
+                el.innerHTML = '';
+                fcCards.forEach((_, i) => {
+                    const d = document.createElement('div');
+                    d.className = 'progress-dot';
+                    if (i === fcIndex) d.classList.add('current');
+                    else if (fcKnown[i] === true) d.classList.add('known');
+                    else if (fcKnown[i] === false) d.classList.add('unknown');
+                    el.appendChild(d);
+                });
+            }
+
+            function flipCard() {
+                document.getElementById('fcScene').classList.toggle('flipped');
+            }
+
+            function fcMove(dir) {
+                fcIndex = Math.max(0, Math.min(fcCards.length - 1, fcIndex + dir));
+                renderFC();
+            }
+
+            function markCard(known) {
+                fcKnown[fcIndex] = known;
+                renderDots();
+                if (fcIndex < fcCards.length - 1) {
+                    setTimeout(() => { fcIndex++; renderFC(); }, 300);
+                }
+            }
+
+            // ═══════════════════════════════════════
+            // QUIZ
+            // ═══════════════════════════════════════
+
+            let qIndex = 0;
+            let qSelected = null;
+            let qAnswered = false;
+            let qCorrect = 0;
+            let qIncorrect = 0;
+            let qSkipped = 0;
+            let qPoints = 0;
+            let qTimer = null;
+            let qTimeLeft = 300;
+
+            function initQuiz() {
+                qIndex = 0; qSelected = null; qAnswered = false;
+                qCorrect = 0; qIncorrect = 0; qSkipped = 0; qPoints = 0;
+                qTimeLeft = 300;
+                clearInterval(qTimer);
+                document.getElementById('livePts').textContent = '0';
+                startQTimer();
+                renderQuestion();
+            }
+
+            function startQTimer() {
+                qTimer = setInterval(() => {
+                    qTimeLeft--;
+                    const m = Math.floor(qTimeLeft / 60);
+                    const s = qTimeLeft % 60;
+                    document.getElementById('timerNum').textContent =
+                        String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+                    const tc = document.getElementById('timerCircle');
+                    if (qTimeLeft <= 30) { tc.className = 'timer-circle danger'; }
+                    else if (qTimeLeft <= 60) { tc.className = 'timer-circle warning'; }
+                    if (qTimeLeft <= 0) { clearInterval(qTimer); endQuiz(); }
+                }, 1000);
+            }
+
+            function renderQuestion() {
+                const q = quizQuestions[qIndex];
+                qSelected = null; qAnswered = false;
+
+                document.getElementById('qNum').textContent = qIndex + 1;
+                document.getElementById('qTotal').textContent = quizQuestions.length;
+                document.getElementById('qProgressFill').style.width = (qIndex / quizQuestions.length * 100) + '%';
+                document.getElementById('qCategory').textContent = q.category;
+                document.getElementById('qText').textContent = q.q;
+                document.getElementById('submitBtn').disabled = true;
+
+                const fb = document.getElementById('feedbackBox');
+                fb.className = 'feedback-box';
+
+                const grid = document.getElementById('optionsGrid');
+                grid.innerHTML = '';
+                q.options.forEach((opt, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerHTML = `<div class="opt-letter">${String.fromCharCode(65 + i)}</div><span>${opt}</span>`;
+                    btn.onclick = () => selectOption(i);
+                    grid.appendChild(btn);
+                });
+            }
+
+            function selectOption(i) {
+                if (qAnswered) return;
+                qSelected = i;
+                document.querySelectorAll('.option-btn').forEach((b, idx) => {
+                    b.classList.toggle('selected', idx === i);
+                });
+                document.getElementById('submitBtn').disabled = false;
+            }
+
+            function submitAnswer() {
+                if (qSelected === null || qAnswered) return;
+                qAnswered = true;
+                const q = quizQuestions[qIndex];
+                const btns = document.querySelectorAll('.option-btn');
+                btns.forEach(b => b.disabled = true);
+                btns[q.correct].classList.add('correct');
+
+                const fb = document.getElementById('feedbackBox');
+
+                if (qSelected === q.correct) {
+                    qCorrect++;
+                    qPoints += 10;
+                    document.getElementById('livePts').textContent = qPoints;
+                    btns[qSelected].classList.add('correct');
+                    fb.className = 'feedback-box show';
+                    document.getElementById('fbTitle').textContent = '✅ Correct!';
+                    document.getElementById('fbBody').textContent = q.explanation;
+                } else {
+                    qIncorrect++;
+                    btns[qSelected].classList.add('incorrect');
+                    fb.className = 'feedback-box show wrong';
+                    document.getElementById('fbTitle').textContent = '❌ Not quite…';
+                    document.getElementById('fbBody').textContent = q.explanation;
+                }
+
+                document.getElementById('submitBtn').textContent = qIndex < quizQuestions.length - 1 ? 'Next Question →' : 'See Results';
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('submitBtn').onclick = advanceQuestion;
+            }
+
+            function advanceQuestion() {
+                document.getElementById('submitBtn').onclick = submitAnswer;
+                document.getElementById('submitBtn').textContent = 'Submit Answer';
+                qIndex++;
+                if (qIndex >= quizQuestions.length) { endQuiz(); }
+                else { renderQuestion(); }
+            }
+
+            function skipQuestion() {
+                qSkipped++;
+                qIndex++;
+                if (qIndex >= quizQuestions.length) { endQuiz(); }
+                else { renderQuestion(); }
+            }
+
+            function endQuiz() {
+                clearInterval(qTimer);
+                const pct = Math.round((qCorrect / quizQuestions.length) * 100);
+                const eco = qCorrect * 10;
+
+                document.getElementById('resultTrophy').textContent = pct >= 80 ? '🏆' : pct >= 50 ? '🥈' : '📚';
+                document.getElementById('resultTitle').textContent = pct >= 80 ? 'Excellent Work!' : pct >= 50 ? 'Good Effort!' : 'Keep Studying!';
+                document.getElementById('resultSubtitle').textContent = `You scored ${pct}% on the Environmental Science Quiz`;
+                document.getElementById('resultPct').textContent = pct + '%';
+                document.getElementById('rsCorrect').textContent = qCorrect;
+                document.getElementById('rsIncorrect').textContent = qIncorrect;
+                document.getElementById('rsSkipped').textContent = qSkipped;
+                document.getElementById('rsEco').textContent = '+' + eco;
+
+                const ring = document.getElementById('scoreRing');
+                ring.style.background = `conic-gradient(var(--accent) ${pct * 3.6}deg, var(--accent-light) ${pct * 3.6}deg)`;
+
+                const totalEco = parseInt(document.getElementById('totalEco').textContent) + eco;
+                document.getElementById('totalEco').textContent = totalEco;
+
+                document.getElementById('resultsOverlay').classList.add('show');
+            }
+
+            function closeResults() {
+                document.getElementById('resultsOverlay').classList.remove('show');
+                showPageDirect('flashcards');
+            }
+
+            function retakeQuiz() {
+                document.getElementById('resultsOverlay').classList.remove('show');
+                initQuiz();
+            }
+
+            function showPageDirect(name) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.getElementById('page-' + name).classList.add('active');
+                document.querySelectorAll('.nav-tab')[0].classList.add('active');
+                initFlashcards();
+            }
+
+            // ═══════════════════════════════════════
+            // DASHBOARD
+            // ═══════════════════════════════════════
+
+            function renderDashboard() {
+                const totalCorrect = quizHistory.reduce((s, h) => s + h.correct, 0);
+                const totalQs = quizHistory.reduce((s, h) => s + h.total, 0);
+                const avgScore = Math.round(quizHistory.reduce((s, h) => s + h.score, 0) / quizHistory.length);
+                const totalEco = quizHistory.reduce((s, h) => s + h.eco, 0);
+
+                document.getElementById('dashStats').innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-icon green">🎯</div>
+                        <div class="stat-val">${avgScore}%</div>
+                        <div class="stat-label">Avg. quiz score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">🔥</div>
+                        <div class="stat-val">${quizHistory.length}</div>
+                        <div class="stat-label">Quizzes completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue">✅</div>
+                        <div class="stat-val">${totalCorrect}</div>
+                        <div class="stat-label">Correct answers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">🌱</div>
+                        <div class="stat-val">${totalEco}</div>
+                        <div class="stat-label">Eco-points earned</div>
+                    </div>
+                `;
+
+                const tbEl = document.getElementById('topicBars');
+                tbEl.innerHTML = topicPerformance.map(tp => `
+                    <div class="topic-bar-row">
+                        <div class="topic-bar-label">${tp.topic}</div>
+                        <div class="topic-bar-bg">
+                            <div class="topic-bar-fill" style="width:0%" data-pct="${tp.pct}"></div>
+                        </div>
+                        <div class="topic-bar-pct">${tp.pct}%</div>
+                    </div>
+                `).join('');
+
+                setTimeout(() => {
+                    document.querySelectorAll('.topic-bar-fill').forEach(b => {
+                        b.style.width = b.dataset.pct + '%';
+                    });
+                }, 80);
+
+                const histEl = document.getElementById('historyRows');
+                histEl.innerHTML = quizHistory.map(h => {
+                    const cls = h.score >= 80 ? 'high' : h.score >= 60 ? 'mid' : 'low';
+                    return `
+                    <div class="ht-row">
+                        <div class="ht-topic">${h.topic}</div>
+                        <div><span class="score-badge ${cls}">${h.score}%</span></div>
+                        <div>${h.correct}/${h.total}</div>
+                        <div class="col-time">${h.time}</div>
+                        <div class="col-eco">+${h.eco}</div>
+                    </div>`;
+                }).join('');
+            }
+
+            // Boot
+            initFlashcards();
+    </script>
+</body>
+</html>
